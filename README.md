@@ -2,7 +2,7 @@
 
 A github action to install and setup sccache to speed up your builds
 
-It installs (on Windows using `choco` and on MacOS using `brew`), recover a cached sccache cache using the github cache action
+It installs (on Windows using `choco` and on MacOS using `cargo`), recover a cached sccache cache using the github cache action
 then setup and run a sccache server.
 
 On Linux, it assumes sccache is available.
@@ -11,7 +11,7 @@ Example usage:
 
 ```
   - name: Install and setup sccache
-    uses: f3d-app/sccache-setup-action@v1
+    uses: f3d-app/sccache-setup-action@v2
     with:
       key: MyKey-0
 ```
