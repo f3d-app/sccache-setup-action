@@ -20,7 +20,7 @@ runs:
     - name: Install sccache MacOS
       if: runner.os == 'macOS'
       shell: bash
-      run: brew install sccache
+      run: cargo install sccache --locked
 
     - name: Initialize sccache environnement
       shell: bash

@@ -64,6 +64,7 @@ jobs:
       shell: bash
       run: >
         cmake ../
+        -DCMAKE_BUILD_TYPE=Release
         -DCMAKE_CXX_COMPILER_LAUNCHER=sccache
         -DCMAKE_C_COMPILER_LAUNCHER=sccache
         ${{ runner.os == 'Windows' && '-G Ninja' || null }}
