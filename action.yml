@@ -19,6 +19,7 @@ runs:
 
     - name: Cache cargo macOS
       id: cache-cargo
+      if: runner.os == 'macOS'
       uses: actions/cache@v6
       with:
         path: /Users/runner/.cargo
