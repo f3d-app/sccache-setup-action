@@ -7,7 +7,10 @@ inputs:
   key:
     description: 'Cache key to differentiate between caches'
     required: true
-
+  optional_key:
+    description: 'Supplemental cache key to select a specific cache but still use other cache if not available'
+    required: false
+    default: ''
 runs:
   using: "composite"
   steps:
@@ -34,7 +37,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: ${{env.SCCACHE_CACHE}}
-        key: sccache-cache-${{inputs.key}}-${{env.DATE_STRING}}
+        key: sccache-cache-${{inputs.key}}-${{inputs.optional_key}}-${{env.DATE_STRING}}
         restore-keys: sccache-cache-${{inputs.key}}
 
     - name: Start sccache

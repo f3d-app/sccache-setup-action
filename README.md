@@ -16,6 +16,17 @@ Example usage:
       key: MyKey-0
 ```
 
+It is possible to use an optional key, in order to prefer a specific cache when available but fallback on the required key when not.
+
+
+```
+  - name: Install and setup sccache
+    uses: f3d-app/sccache-setup-action@v2
+    with:
+      key: MyKey-0
+      optional_key: Option1
+```
+
 Then during the configuration of your build, add sccache as a launcher, eg, for CMake:
 
 ```

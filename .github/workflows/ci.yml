@@ -53,6 +53,7 @@ jobs:
       uses: ./source/
       with:
         key: MyKey-0
+        optional_key: Option1
 
     - name: Setup directories
       working-directory: ${{github.workspace}}/HelloWorld
