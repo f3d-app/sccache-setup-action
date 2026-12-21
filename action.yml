@@ -28,7 +28,7 @@ runs:
     - name: Install sccache MacOS
       if: |
         runner.os == 'macOS' &&
-        steps.cache-cargo.outputs.cache-hit != 'true'>
+        steps.cache-cargo.outputs.cache-hit != 'true'
       shell: bash
       run: cargo install sccache --locked
 
