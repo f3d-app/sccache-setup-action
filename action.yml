@@ -20,8 +20,18 @@ runs:
       shell: cmd
       run: choco install sccache
 
-    - name: Install sccache MacOS
+    - name: Cache cargo macOS
+      id: cache-cargo
       if: runner.os == 'macOS'
+      uses: actions/cache@v6
+      with:
+        path: /Users/runner/.cargo
+        key: macOS-cargo
+
+    - name: Install sccache MacOS
+      if: |
+        runner.os == 'macOS' &&
+        steps.cache-cargo.outputs.cache-hit != 'true'
       shell: bash
       run: cargo install sccache --locked
 
