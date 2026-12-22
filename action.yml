@@ -26,7 +26,7 @@ runs:
       uses: actions/cache@v6
       with:
         path: /Users/runner/.cargo
-        key: macOS-cargo
+        key: macOS-cargo-${{runner.arch}}
 
     - name: Install sccache MacOS
       if: |
